@@ -54,7 +54,7 @@ like underscores, verbatim identifiers or national alphabets are permitted for t
 Funny function can throw a few exceptions:
 
 - division by zero throws
-- array access out of bounds throws
+- reading outside the array bounds or writing at a negative index throws
 
 Since Funny does not have any means for exception _handling_, these exception can only be caught in the external code
 calling the Funny module.
@@ -71,13 +71,14 @@ function = identifier                           (* function name *)
     ["requires" predicate ]                     (* function precondition *)
     "returns" variableDef {"," variableDef }    (* function return value(s) *)
     ["ensures" predicate ]                      (* function postcondition *)
-    [ "uses" variableDef {"," variableDef } ]   (* function local variable(s) *)
+    [ "uses" localVarDef {"," localVarDef } ]   (* function local variable(s) *)
     statement;                                  (* function body *)
 
 variableDef =
   identifier (* variable name*)
     ":" variableType;
 
+localVarDef = identifier [ ":" variableType ];
 variableType = "int" | "int[]";
 ```
 
@@ -88,8 +89,8 @@ Funny supports two data types for the inputs and outputs:
 - `int` refers to a 32-bit signed (two's complement) integer
 - `int[]` refers to an array of `int`
 
-Function can optionally declare local variables.
-Local variables can be only of the `int` type.
+Local variables may have type `int` or `int[]`. An indexed assignment such as `a[0] = 42;`
+establishes type `int[]` for a local `a` declared without a type annotation.
 
 The names of function input parameters, output parameters, and local variables must be unique within the function.
 
@@ -168,8 +169,16 @@ subsection below for more detail.
 Note that the function parameters are treated as read-only - those cannot be used on the left side of the assignment statement.
 This covers the arrays as well - an array-type parameter cannot be used on the left side of the assignment.
 
-Both local variables and output parameters are treated as read-write.
-Reading before the initial assignment is not an error, but the contents of the unitialized variables are undefined.
+Local variables and output parameters are writable. On entry to each function call, every local
+and output of type `int[]` holds an empty array, including locals whose type was inferred.
+Array inputs hold the values passed by the caller. Reading a scalar before its initial assignment
+produces an undefined value.
+
+For a nonnegative index `i`, `a[i] = v;` binds `a` to a new array of length
+`max(length(a), i + 1)`. It preserves the previous elements except at `i`, fills any gap
+with zeros, and stores `v` at `i`. Other variables that held the old array retain its value.
+Starting from an empty array, `a[0] = 42;` gives `[42]` and then `a[3] = 17;` gives
+`[42, 0, 0, 17]`.
 
 ### Conditional Statement
 
@@ -280,7 +289,7 @@ arrayAccess = varName "[" expr "]"
 ```
 
 Variable referenced by the varName must be of an array type; expression used in the index must be of an integer type.
-Array access outside of array bounds throws a runtime exception.
+A read requires `0 <= i < length(a)`. A read outside that range throws a runtime exception.
 
 ## Conditions
 
