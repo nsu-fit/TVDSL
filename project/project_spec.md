@@ -34,6 +34,14 @@
 - `static ImmutableIntArray of(int... elems)` и `copyOf(int[] src)` — фабрики.
   Генерация кода обязана использовать этот класс для семантики массивов по умолчанию.
 
+[Скачать funny-runtime.jar](runtime/funny-runtime.jar?raw=true) (Java 8 и новее).
+Класс находится в безымянном пакете. В генерируемом байт-коде используйте внутреннее имя
+`ImmutableIntArray` и дескриптор типа `LImmutableIntArray;`.
+
+Добавьте JAR в classpath при запуске сгенерированной программы. Например, если
+`Main.class` с точкой входа и скачанный JAR лежат в текущем каталоге, команда для Linux/macOS —
+`java -cp ".:funny-runtime.jar" Main`, для Windows — `java -cp ".;funny-runtime.jar" Main`.
+
 ## Язык реализации
 
 - Обязательный минимум: Java/Kotlin/TypeScript/Node/Python (или иной), если есть путь до генерации `.class`
