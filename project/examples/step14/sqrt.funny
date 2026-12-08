@@ -1,0 +1,13 @@
+minus(a: int, b: int , c: int) =>
+(not(a >= b) or (a - b) * (a - b) <= c) and (not(a < b) or 0 <= c)
+main(n: int) requires n >= 0
+	returns x: int
+	ensures x * x <= n and (x + 1) * (x + 1) > n
+	uses y: int {
+	x = 0;
+	y = 0;
+	while (y <= n)
+invariant y == x * x and minus(x, 1, n) {
+y = y + 2 * x + 1;
+x = x + 1;}
+x = x - 1;}

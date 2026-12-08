@@ -1,0 +1,13 @@
+main(arr: int[], n: int) requires n == length(arr) and length(arr) > 0
+	returns m: int[]
+	ensures forall(j: int | not(0 <= j and j < n) or m[j] == arr[n - 1 - j])
+	uses i: int, t: int {
+	m = arr;
+	i = 0;
+	while (i < n / 2)
+invariant forall(j: int | not(0 <= j and j < i) or (m[j] == arr[n - 1 - j] and
+m[n - 1 - j] == arr[j]) and forall(j: int | not(i <= j and j <= n - 1 - i) or m[j] == arr[j]) and i <= n / 2) {
+t = m[i];
+m[i] = m[n - 1 - i];
+m[n - 1 - i] = t;
+i = i + 1;}}
