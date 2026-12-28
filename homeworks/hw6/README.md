@@ -7,7 +7,6 @@
 - [REPORT.md](REPORT.md) — сдаваемый отчёт: правила вывода, четыре программы, P/Q, wp и доказательства циклов.
 - [examples](examples/) — отдельные Funny-файлы `absolute.funny`, `sort_pair.funny`, `sum_to.funny`, `divide.funny`.
 - [verify.py](verify.py), [test_verify.py](test_verify.py) — конечные проверки исходного AST после анализа HW3.
-- [DEFENSE.md](DEFENSE.md) — подсказки для защиты, что показать и что могут спросить.
 
 ## Проверки
 
